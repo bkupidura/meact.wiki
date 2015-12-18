@@ -7,7 +7,7 @@ Each configuration for given sensor_type (sensor_config), can have multiple acti
 ### Priority
 Priority for given sensor_type, lowest metrics will be handled first. Priority is defined for every action for given sensor_type. 
 
-If priority is missing it will be set to 500.
+Default value is 500.
 
 ### Action
 List of actions (python functions) to execute when all conditions are true, it supports nested failback.
@@ -33,11 +33,11 @@ Armed should be 0 (disarmed):
 
     "check_if_armed": {"default": 0}
 
-Armed should be 0 unless metric comes from board_id='10':
+Armed should be 0 unless metric comes from board_id '10':
 
     "check_if_armed": {"default": 0, except: ["10"]}
 
-If check_if_armed is missing, default value is:
+Default value is:
 
     "check_if_armed": {
       "default": 0,
@@ -58,7 +58,7 @@ Reported metric is < 25:
 
 Reported metric is == 0
 
-    "threshold": "lambda x: int(x)==1"
+    "threshold": "lambda x: int(x)==0"
 
 Any value is valid:
 
@@ -128,7 +128,7 @@ action_config used by moteino-gateway:
       }
     }
 
-Default value is {}, use action_config from global.config.json.
+Default value is '{}', use action_config from global.config.json.
 
 ### Board_ids
 List of boards on which this sensor_config is valid ([] means any board).
