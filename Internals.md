@@ -17,7 +17,15 @@ All services use status (ex. status['mgw']) to check if service is enabled. If s
 
 Status can be used also to synchronize any kind of data between services. By default MGW stores 'armed' status inside.
 
-All updates to 'mgmt/status' should be send with retain=True, or by dedicated function mqttThread.public_status().
+All updates to 'mgmt/status' should be send with retain=True, or by dedicated function mqttThread.publish_status().
+
+When you send status update via publish_status, message to 'mgmt/status' will be send with new status. Also message to 'mgw/action' will be send with status key which was changed.
+
+    {
+      'sensor_type': 'status_armed',
+      'sensor_data': '1',
+      'board_id': 'fence'
+    }
 
 ### MQTT
 MQTT based services subscribes to different topics based on own config.
