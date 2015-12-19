@@ -24,3 +24,90 @@ Second is used to pass action_config. Action config can be differ for each actio
       'auth_key': 'authkey',
       'enabled': 1
     }
+
+### log
+Push sensor_data['message'] to log file.
+
+### send_bulksms
+Send SMS via bulksms.com API.
+
+    {
+      "endpoint": "https://bulksms.vsms.net/eapi/submission/send_sms/2/2.0",
+      "user": "bulksms-user",
+      "password": "bulksms-password",
+      "recipient": ["your-number", "your-number2"],
+      "enabled": 1
+    }
+
+### send_ifttt_maker
+Send HTTP request to IFTTT maker channel.
+
+    {
+      "endpoint": "https://maker.ifttt.com/trigger",
+      "auth_key": "authkey",
+      "enabled": 1
+    }
+
+* Sensor_type will be used as event name.
+* {{value1}} will be set to sensor_data['message']
+* {{value2}} will be set to sensor_data['sensor_data']
+* {{value3}} will be set to sensor_data['board_id']
+
+### send_instapush
+Send HTTP request via instapush.im
+
+    {
+      "event": "event_name",
+      "endpoint": "https://api.instapush.im/v1/post",
+      "apps": [
+        {"id": "instapush-app-id", "secret": "instapush-app-secret"}
+      ],
+      "enabled": 1
+    }
+
+Instapush configuration:
+* Application name - rpi
+* Event title - event_name
+* Trackers - sensor_data['message']
+* Push message - RPI notification: {message}
+
+### send_mail
+Send mail with SMTP
+
+    {
+      "sender": "root@example.com",
+      "recipient": "user@example.com",
+      "subject": "RPI notification",
+      "host": "email-smtp.eu-west-1.amazonaws.com",
+      "port": 587,
+      "user": "user",
+      "password": "password",
+      "enabled": 1
+    }
+
+### send_mqtt
+Send message over MQTT
+
+    {
+      "server": "localhost",
+      "port": 1883,
+      "topic": "topic",
+      "message": ["message", "message {board_id}"],
+      "enabled": 1
+    }
+
+In message you can use variable from sensor_data:
+* board_id
+* sensor_type
+* sensor_data
+* message
+
+### send_sms_at
+Send SMS via local modem (AT commands).
+
+    {
+      "recipient": ["your-number", "your-number2'],
+      "port": "/dev/ttyUSB1",
+      "speed": 19200,
+      "enabled": 1
+    }
