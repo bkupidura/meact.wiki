@@ -39,6 +39,8 @@ Send SMS via bulksms.com API.
       "enabled": 1
     }
 
+You can specify multiple recipients.
+
 ### send_ifttt_maker
 Send HTTP request to IFTTT maker channel.
 
@@ -52,6 +54,10 @@ Send HTTP request to IFTTT maker channel.
 * {{value1}} will be set to sensor_data['message']
 * {{value2}} will be set to sensor_data['sensor_data']
 * {{value3}} will be set to sensor_data['board_id']
+
+This action can be used to do any action supported by IFTTT (if maker then smth).
+
+Be advised that IFTTT maker sometimes is handled by IFTTT with long delay (ex. after 10 minutes).
 
 ### send_instapush
 Send HTTP request via instapush.im
@@ -70,6 +76,8 @@ Instapush configuration:
 * Event title - event_name
 * Trackers - sensor_data['message']
 * Push message - RPI notification: {message}
+
+This action can be used to show information directly on yours phone. You can specify multiple apps - send notification to multiple users.
 
 ### send_mail
 Send mail with SMTP
@@ -102,6 +110,12 @@ In message you can use variable from sensor_data:
 * sensor_data
 * message
 
+This action can be used to perform any MGW action.
+
+Examples:
+* disable alarm when button is pressed
+* send remote command to custom boards (ex. turn lights on)
+
 ### send_sms_at
 Send SMS via local modem (AT commands).
 
@@ -111,3 +125,5 @@ Send SMS via local modem (AT commands).
       "speed": 19200,
       "enabled": 1
     }
+
+Local GSM modem is best way to be informed about yours MGW!
