@@ -127,3 +127,16 @@ Send SMS via local modem (AT commands).
     }
 
 Local GSM modem is best way to be informed about yours MGW!
+
+### send_pushover
+Send HTTP request via pushover.net
+
+    {
+      "endpoint": "https://api.pushover.net/1/messages.json",
+      "token": "auth_token",
+      "user_key": "user_or_group_key",
+      "priority": 0,
+      "enabled": 1
+    }
+
+This action can be used to show information directly on yours phone. You can send notifications to multiple users with pushover delivery groups.
