@@ -11,7 +11,7 @@ How to feed MGW:
 MGW contains a few sub services:
 * Gateway - main daemon, resposible for executing actions
 * DBSM - db save metric daemon, responsible for saving metrics in DB
-* SRL - serial daemon, responsible for reading metrics from serial and sending to gateway
+* SRL - serial daemon, responsible for reading metrics from serial and sending to DBSM
 * DBAQ - db asyncrhonous query, responsible for query DB
 * API - JSON API to talk to other services via MQTT/query DB
 * Fence - script which handle 'armed' status (it use external geofancing api to make a decision)
