@@ -1,6 +1,6 @@
 Gateway handle MQTT traffic on topics:
 
-    conf['mgw']+'/metric' - put metric to DB and perform action
+    conf['mgw']+'/metric' - perform action
     conf['mgw']+'/action' - perform action
 
 Gateway to handle metrics/actions use Queue with priorities. Every sensor_type can have different priority. Lowest priority will be handled first.
