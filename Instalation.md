@@ -21,6 +21,7 @@ Start other MGW services (use supervisor if needed):
     $ moteino-fence --dir /dir/with/mgw/fence/config
     $ moteino-srl --dir /dir/with/mgw/srl/config
     $ moteino-dbaq-msd --dir /dir/with/mgw/dbaq/config
+    $ moteino-dbsm --dir /dir/with/mgw/dbsm/config
 
 ### Supervisor
     [program:moteino-gateway]
@@ -33,6 +34,8 @@ Start other MGW services (use supervisor if needed):
     command=/usr/local/bin/moteino-srl --dir /root/mgw/main/srl
     [program:moteino-dbaq-msd]
     command=/usr/local/bin/moteino-dbaq-msd --dir /root/mgw/main/dbaq
+    [program:moteino-dbsm]
+    command=/usr/local/bin/moteino-dbsm --dir /root/mgw/main/dbsm
 
 ### Running tests
 MGW has a bunch of tests that helps in development. Tests are run by pytest with tox as automation tool.
