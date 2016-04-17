@@ -2,9 +2,9 @@ Boards.config.json is list of boards in given environment.
 
 Only synced boards will be showed by API dashboard. 
 
-To sync (save in DB) boards descriptions use moteino-gateway:
+To sync (save in DB) boards descriptions use moteino-dbsm:
 
-    $ moteino-gateway --sync-db-desc
+    $ moteino-dbsm --sync-db-desc
 
 Boards.config.json format:
 
