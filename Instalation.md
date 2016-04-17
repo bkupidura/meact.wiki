@@ -11,8 +11,8 @@ Copy and modify configuration files:
 
 Run gateway and create DB (if not created before):
 
-    $ moteino-gateway --dir /dir/with/gateway/config --create-db
-    $ moteino-gateway --dir /dir/with/gateway/config --sync-db-desc
+    $ moteino-dbsm --dir /dir/with/dbsm/config --create-db
+    $ moteino-dbsm --dir /dir/with/dbsm/config --sync-db-desc
     $ moteino-gateway --dir /dir/with/gateway/config
 
 Start other MGW services (use supervisor if needed):
