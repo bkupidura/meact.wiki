@@ -9,7 +9,8 @@ How to feed MGW:
 * via MQTT
 
 MGW contains a few sub services:
-* Gateway - main daemon, resposible for saving metrics and executing actions
+* Gateway - main daemon, resposible for executing actions
+* DBSM - db save metric daemon, responsible for saving metrics in DB
 * SRL - serial daemon, responsible for reading metrics from serial and sending to gateway
 * DBAQ - db asyncrhonous query, responsible for query DB
 * API - JSON API to talk to other services via MQTT/query DB
