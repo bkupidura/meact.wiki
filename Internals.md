@@ -30,32 +30,20 @@ When you send status update via publish_status, message to 'mgmt/status' will be
 ### MQTT
 MQTT based services subscribes to different topics based on own config.
 
-If in config['mqtt']['topic'] 'service_name' is defined service will subscribe automatically to:
+Service will subscribe to all topics specified inside conf['mqtt']['subscribe']. You can use MQTT wildcards (#, +) there.
 
-SERVICE_NAME/# - '#' is wildcard for all levels of hierarchy
+All other topics will be used to send data over MQTT.
 
     "mqtt": {
       "server": "localhost",
-      "topic": {
-        "mgw": "mgw"
-      }
+      "subscribe": {
+         "mgmt/status": "mgmt/status",
+         "mgw/action": "mgw/action",
+         "dbsm/metric": "dbsm/metric"
+       },
+       "mgmt/status": "mgmt/status",
+       "mgw/action": "mgw/action"
     }
-
-MGW (gateway) service will subscribe to topic 'mgw/#'.
-
-If in config['mqtt']['topic'] 'mgmt' is defined, service will subscribe automatically to:
 
 'mgmt/status'
 This topic is used by all MGW services to sync 'status'
-
-    "mqtt": {
-      "server": "localhost", 
-      "topic": {
-        "mgw": "mgw",
-        "mgmt": "mgmt"
-      }
-    }
-
-MGW (gateway) service will subscribe to topic 'mgw/#' and 'mgmt/status'.
-
-If any service need (A) to communicate with other service (B) via MQTT, you should put 'B' topic name inside 'topic.
