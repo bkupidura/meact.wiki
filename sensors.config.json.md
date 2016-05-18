@@ -9,6 +9,11 @@ Priority for given sensor_type, lowest metrics will be handled first. Priority i
 
 Default value is 500.
 
+### Value_count
+How many values stores in action_status. Those metrics can be used inside threshold lambda function.
+
+Default value is 0.
+
 ### Action
 List of actions (python functions) to execute when all conditions are true, it supports nested failback.
 
@@ -22,27 +27,26 @@ Send sms via local modem if it fails send email, also push message to log:
 
     "action": [{"name": "send_sms_at", "failback": [{"name": "send_mail"}]}, {"name": "log"}]
 
-### Check_if_armed
-Check if status['armed'] should be true, supports exceptions.
+### Check_status
+Check if status for given name have given value.
 
 Armed should be 1 (armed):
 
-    "check_if_armed": {"default": 1}
+    "check_status": {"armed": "lambda x: int(x)==1"}
 
 Armed should be 0 (disarmed):
 
-    "check_if_armed": {"default": 0}
+    "check_status": {"armed": "lambda x: int(x)==0"}
 
-Armed should be 0 unless metric comes from board_id '10':
+Fence service should be enabled:
 
-    "check_if_armed": {"default": 0, except: ["10"]}
+    "check_status": {"fence": "lambda x: int(x)==1"}
 
-Default value is:
+Fence service should be enabled AND armed should be 0 (disarmed):
 
-    "check_if_armed": {
-      "default": 0,
-      "except": []
-    }
+    "check_status": {"fence": "lambda x: int(x)==1", "armed": "lambda x: int(x)==0"}
+
+Default value is {}.
 
 ### Action_interval
 How offen (in seconds) perform action.
@@ -62,11 +66,15 @@ Reported metric is == 0
 
 Any value is valid:
 
-    "threshold": "lambda x: True",
+    "threshold": "lambda: True",
+
+If lambda function expect 0 arguments (lambda: ...), no argument will be passed. This can be useful for 'always true' or 'always false' functions.
+If lambda function expect 1 argument (lambda x: ...), argument passed to function will be current sensor_data.
+If lambda function expect 2 arguments (lambda x, y: ...), arguments passed to function will be current sensor_data and last_values stored in action_status (please check value_count parameter).
 
 Default value is:
 
-    "threshold": "lambda x: True"
+    "threshold": "lambda: True"
 
 ### Fail_count
 How many failures should occur before action.
