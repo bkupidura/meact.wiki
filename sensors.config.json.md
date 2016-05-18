@@ -75,7 +75,9 @@ Reported metric is == 0 and previous value is different than current value:
     "threshold": "lambda x, y: int(x)==0 and int(x)!=int(y.pop(-1))"
 
 If lambda function expect 0 arguments (lambda: ...), no argument will be passed. This can be useful for 'always true' or 'always false' functions.
+
 If lambda function expect 1 argument (lambda x: ...), argument passed to function will be current sensor_data.
+
 If lambda function expect 2 arguments (lambda x, y: ...), arguments passed to function will be current sensor_data and last_values (as array) stored in action_status (please check value_count parameter).
 
 Default value is:
