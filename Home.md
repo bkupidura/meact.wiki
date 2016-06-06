@@ -26,7 +26,7 @@ MGW contains a few sub services:
 * sqlalchemy/sqlite
 * bottle
 * highcharts/highstock (graphs)
-* handlebars (templates)
+* AngularJS
 * twitter bootstrap
 
 ### Architecture
