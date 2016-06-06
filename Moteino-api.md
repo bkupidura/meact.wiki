@@ -5,7 +5,7 @@ To override static files (ex. api/static/map.svg) copy those files into conf['us
 API endpoints:
 
     GET /api/status - get current MQTT status
-    POST /api//status - set status and publish it to MQTT
+    POST /api/status - set status and publish it to MQTT
     POST /api/mqtt - send message over MQTT
     GET/POST /api/board - get latests metrics (from DB) for all boards
     GET/POST /api/board/<board_id> - get latests metrics (from DB) for given board
