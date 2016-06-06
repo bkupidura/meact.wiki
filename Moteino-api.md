@@ -1,19 +1,19 @@
 API delivers static dashboard and way to communicate over HTTP.
 
-To override static files (ex. api/static/mappings.js, api/static/map.svg) copy those files into conf['user_static_dir']. API firstly look for static files in conf['user_static_dir'] if file is missing it will be served from conf['static_dir'].
+To override static files (ex. api/static/map.svg) copy those files into conf['user_static_dir']. API firstly look for static files in conf['user_static_dir'] if file is missing it will be served from conf['static_dir'].
 
 API endpoints:
 
-    GET /api/action/status - get current MQTT status
-    POST /api/action/status - set status and publish it to MQTT
-    POST /api/action/mqtt - send message over MQTT
-    GET/POST /api/action/node - get latests metrics (from DB) for all boards
-    GET/POST /api/action/node/<board_id> - get latests metrics (from DB) for given board
-    GET/POST /api/action/graph/<sensor_type> - get metrics of given type (used by graphs)
+    GET /api/status - get current MQTT status
+    POST /api//status - set status and publish it to MQTT
+    POST /api/mqtt - send message over MQTT
+    GET/POST /api/board - get latests metrics (from DB) for all boards
+    GET/POST /api/board/<board_id> - get latests metrics (from DB) for given board
+    GET/POST /api/graph/<sensor_type> - get metrics of given type (used by graphs)
 
 Send data to MQTT via API:
 
-    curl localhost:8080/api/action/mqtt -H "Content-Type: application/json" --data '{"data":{"asd": 10, "bsd": 20}, "topic":"xyz"}'
+    curl localhost:8080/api/mqtt -H "Content-Type: application/json" --data '{"data":{"asd": 10, "bsd": 20}, "topic":"xyz"}'
 
 [Dashboard screens](https://github.com/bkupidura/mgw/tree/master/docs/img/dashboard)
 
@@ -26,10 +26,10 @@ Example svg can be found in api/static/map.svg.example
 
 Dashboard maps boards to SVG elements by SVG 'id' tag. Tag should be in format 'board-BOARD_ID'.
 
-### mappings.js
+### app.js
 Allows to customize dashboard.
 
-commands_mapping provide list of available commands for boards
+commands provide list of available commands for boards
 
     {
       '1': [
@@ -53,56 +53,56 @@ commands_mapping provide list of available commands for boards
       ]
     }
 
-Key in commands_mapping is board_id, if there is no board_id (inside commands_mapping) for given board, default value will be used.
+Key in commands_mapping is board_id, if there is no board_id (inside commands) for given board, default value will be used.
 
 %(board)s is variable which will be replaced by board_id.
 
-graphs_mapping provide list of available graphs and options for each graph.
+graphs provide list of available graphs and options for each graph.
 
     {
       'temperature': {
-        chart_type: 'line',
-        graph_title: 'Nodes temperature',
-        y_axis_title: 'Temperature (C)',
-        value_round: 1
+        type: 'line',
+        tittle: 'Nodes temperature',
+        yAxisLabel: 'Temperature (C)',
+        yRound: 1
       },
       'voltage': {
-        chart_type: 'line',
-        graph_title: 'Nodes voltage',
-        y_axis_title: 'Voltage (V)',
-        value_round: 2
+        type: 'line',
+        tittle: 'Nodes voltage',
+        yAxisLabel: 'Voltage (V)',
+        yRound: 2
       },
       'uptime': {
-        chart_type: 'line',
-        graph_title: 'Nodes uptime',
-        y_axis_title: 'Uptime',
-        value_round: 0
+        type: 'line',
+        tittle: 'Nodes uptime',
+        yAxisLabel: 'Uptime',
+        yRound: 0
       },
       'failedreport': {
-        chart_type: 'scatter',
-        graph_title: 'Number of failed reports',
-        y_axis_title: 'Failed reports',
-        value_round: 0
+        type: 'scatter',
+        tittle: 'Number of failed reports',
+        yAxisLabel: 'Failed reports',
+        yRound: 0
       },
       'motion': {
-        chart_type: 'scatter',
-        graph_title: 'Detected motion',
-        y_axis_title: 'Motion',
-        value_round: 0
+        type: 'scatter',
+        tittle: 'Detected motion',
+        yAxisLabel: 'Motion',
+        yRound: 0
       },
       'rssi': {
-        chart_type: 'line',
-        graph_title: 'Nodes RSSI',
-        y_axis_title: 'RSSI',
-        value_round: 0
+        type: 'line',
+        tittle: 'Nodes RSSI',
+        yAxisLabel: 'RSSI',
+        yRound: 0
       }
     }
 
-status_mapping provide mapping for 'status'. Now we have 2 types of data inside 'status'. One is service status (enabled/disabled). Second are custom values (ex. armed).
+status provide mapping for 'status'. Now we have 2 types of data inside 'status'. One is service status (enabled/disabled). Second are custom values (ex. armed).
 
     {
       'Service': ['msd', 'mgw', 'srl', 'fence'],
       'Status': ['armed']
     }
 
-disabled_elems list of html elements by ID which should be hidden. This allow to hide any part of dashboard (ex. hide status, map or graphs).
+offline_timeout is used to mark board as offline.
