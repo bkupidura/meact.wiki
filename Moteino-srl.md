@@ -10,7 +10,7 @@ Moteino code compatible with MGW can be found at https://github.com/bkupidura/mo
 
 All metrics gathered by SRL will be send over MQTT to topic conf['dbsm']+'/metric'
 
-SRL will handle all data send to topic conf['srl']+'/write'. Data from MQTT will be send to serial without any processing.
+SRL will handle all data send to topic conf['srl/write']. Data from MQTT will be send to serial without any processing.
 
 This can be used to ping gateway:
 
