@@ -1,8 +1,7 @@
 ### Status
-Python dict used to synchronize service status. It is synchronized between services via MQTT.
+Python dict used to synchronize service status between all Meact services. It is synchronized between services via MQTT.
 
-Every service can update status with MQTT topic 'mgmt/status/STATUS_VARIABLE'
-
+Every service can update status with MQTT topic 'mgmt/status/STATUS_NAME'
 
 All services use status (ex. mgmt/status/executor) to check if service is enabled. If service is disabled (value 0), service will wait without performing any kind of action.
 
@@ -26,4 +25,4 @@ All other topics will be used to send data over MQTT.
         mgmt/status: "mgmt/status"
 
 'mgmt/status'
-This topic is used by all MGW services to sync 'status'
+This topic is used by all Meact services to sync 'status'
