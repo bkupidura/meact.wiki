@@ -1,23 +1,22 @@
-### MGW
-Originaly MGW was designed to handle metrics reported by Moteino boards (http://lowpowerlab.com/moteino/).
+### Meact
+Originaly Meact was designed to handle metrics reported by Moteino boards (http://lowpowerlab.com/moteino/).
 
-Now MGW can handle metrics reported by any kind of software/hardware. Main MGW task is to get metric from external stuff, write it to DB and perform various action.
+Now Meact can handle metrics reported by any kind of software/hardware. Main Meact task is to get metric from external stuff, write it to DB and perform various action.
 
-How to feed MGW:
+How to feed Meact:
 * via serial port
 * via HTTP API
 * via MQTT
+* via Feeder service
 
-MGW contains a few sub services:
-* Gateway - main daemon, resposible for executing actions
+Meact contains a few sub services:
+* Executor - main daemon, resposible for executing actions
 * DBSM - db save metric daemon, responsible for saving metrics in DB
-* SRL - serial daemon, responsible for reading metrics from serial and sending to DBSM
-* DBAQ - db asyncrhonous query, responsible for query DB
+* SRL - serial daemon, responsible for reading metrics from serial and sending to DBSM/Executor
 * API - JSON API to talk to other services via MQTT/query DB
-* Fence - script which handle 'armed' status (it use external geofancing api to make a decision)
+* Feeder - pooler service, responsible for pooling external stuff and feeding meact
 
 ### Hardware
-* Moteino boards (+FTDI adapter to upload board code)
 * Rassberry PI (or any other python compatible computer)
 
 ### What we use
