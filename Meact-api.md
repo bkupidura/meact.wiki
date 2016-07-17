@@ -100,9 +100,9 @@ graphs provide list of available graphs and options for each graph.
 
 status provide mapping for 'status'. Now we have 3 types of data inside 'status'.
 
-- service (enabled/disabled)
-- general (true/false)
-- feeder (subservices for feeder service) 
+* service (enabled/disabled)
+* general (true/false)
+* feeder (subservices for feeder service)
 
     {
       'service': ['dbsm', 'srl', 'executor', 'feeder'],
@@ -112,6 +112,6 @@ status provide mapping for 'status'. Now we have 3 types of data inside 'status'
 
 offline is used to mark boards as online/offline.
 
-- timeout - seconds till marking board as offline
-- always_online - list of nodes which should be always treated as online (ex. nodes which dosen't do cyclic reports)
-- exclude - list of nodes which should't be displayed in UI
+* timeout - seconds till marking board as offline
+* always_online - list of nodes which should be always treated as online (ex. nodes which dosen't do cyclic reports)
+* exclude - list of nodes which should't be displayed in UI
