@@ -29,4 +29,4 @@ Meact contains a few sub services:
 * twitter bootstrap
 
 ### Architecture
-![Architecture diagram](https://rawgit.com/bkupidura/mgw/master/docs/img/MGW_MQTT.svg)
+![Architecture diagram](https://rawgit.com/bkupidura/mgw/master/docs/img/architecture.svg)
