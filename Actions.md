@@ -1,8 +1,8 @@
-Every action is simple python function which will do 'smth'. Moteino-gateway execute actions with multiprocessing.Process().
+Every action is simple python function which will do 'smth'. Executor execute actions with multiprocessing.Process().
 
-List of actions can be found inside moteino-sensors/action/ directory.
+List of actions can be found inside meact/executor/actions/ directory.
 
-Every action should have defined TIMEOUT and return proper exit code (0 sucess, >0 error). Exitcode 255 is used by gateway for action which didn't finish before TIMEOUT.
+Every action should have defined TIMEOUT and return proper exit code (0 sucess, >0 error). Exitcode 255 is used by executor for action which didn't finish before TIMEOUT.
 
 Default timeout for action is 10 seconds.
 
@@ -17,7 +17,7 @@ First is used to pass sensor_data.
       'message': 'voltage on board living room (123) reports value 3.2'
     }
 
-Second is used to pass action_config. Action config can be differ for each action. Action config send to action is result of merge action_config[sensor_type'] from global.config.json and sensors.config.json.
+Second is used to pass action_config. Action config can be differ for each action. Action config send to action is result of merge action_config from global.yaml and sensors.yaml.
 
     {
       'endpoint': 'https://maker.ifttt.com/trigger',
@@ -31,24 +31,24 @@ Push sensor_data['message'] to log file.
 ### send_bulksms
 Send SMS via bulksms.com API.
 
-    {
-      "endpoint": "https://bulksms.vsms.net/eapi/submission/send_sms/2/2.0",
-      "user": "bulksms-user",
-      "password": "bulksms-password",
-      "recipient": ["your-number", "your-number2"],
-      "enabled": 1
-    }
+      endpoint: "https://bulksms.vsms.net/eapi/submission/send_sms/2/2.0"
+      user: "bulksms-user"
+      password: "bulksms-password"
+      message: "message"
+      recipient:
+        - "your-number"
+        - "your-number2"
+      enabled: 1
+
 
 You can specify multiple recipients.
 
 ### send_ifttt_maker
 Send HTTP request to IFTTT maker channel.
 
-    {
-      "endpoint": "https://maker.ifttt.com/trigger",
-      "auth_key": "authkey",
-      "enabled": 1
-    }
+      endpoint: "https://maker.ifttt.com/trigger"
+      auth_key: "authkey"
+      enabled: 1
 
 * Sensor_type will be used as event name.
 * {{value1}} will be set to sensor_data['message']
@@ -62,14 +62,12 @@ Be advised that IFTTT maker sometimes is handled by IFTTT with long delay (ex. a
 ### send_instapush
 Send HTTP request via instapush.im
 
-    {
-      "event": "event_name",
-      "endpoint": "https://api.instapush.im/v1/post",
-      "apps": [
-        {"id": "instapush-app-id", "secret": "instapush-app-secret"}
-      ],
-      "enabled": 1
-    }
+      event: "event_name"
+      endpoint: "https://api.instapush.im/v1/post"
+      apps:
+        - id: "instapush-app-id"
+          secret: "instapush-app-secret"}
+      enabled: 1
 
 Instapush configuration:
 * Application name - rpi
@@ -82,27 +80,28 @@ This action can be used to show information directly on yours phone. You can spe
 ### send_mail
 Send mail with SMTP
 
-    {
-      "sender": "root@example.com",
-      "recipient": "user@example.com",
-      "subject": "RPI notification",
-      "host": "email-smtp.eu-west-1.amazonaws.com",
-      "port": 587,
-      "user": "user",
-      "password": "password",
-      "enabled": 1
-    }
+      sender: "root@example.com"
+      recipient:
+        - "user@example.com"
+      subject: "RPI notification"
+      host: "email-smtp.eu-west-1.amazonaws.com"
+      port: 587
+      tls: 1
+      user: "user"
+      password: "password"
+      enabled: 1
 
 ### send_mqtt
 Send message over MQTT
 
-    {
-      "server": "localhost",
-      "port": 1883,
-      "topic": "topic",
-      "message": ["message", "message {board_id}"],
-      "enabled": 1
-    }
+      server: "localhost"
+      port: 1883
+      qos: 0
+      message:
+        - payload: '1'
+          topic: 'mgmt/status/armed'
+          retain: 1
+      enabled: 1
 
 In message you can use variable from sensor_data:
 * board_id
@@ -110,7 +109,7 @@ In message you can use variable from sensor_data:
 * sensor_data
 * message
 
-This action can be used to perform any MGW action.
+This action can be used to perform any meact action.
 
 Examples:
 * disable alarm when button is pressed
@@ -119,24 +118,22 @@ Examples:
 ### send_sms_at
 Send SMS via local modem (AT commands).
 
-    {
-      "recipient": ["your-number", "your-number2'],
-      "port": "/dev/ttyUSB1",
-      "speed": 19200,
-      "enabled": 1
-    }
+      recipient:
+        - "your-number"
+        - "your-number2'
+      port: "/dev/ttyUSB1"
+      speed: 19200
+      enabled: 1
 
-Local GSM modem is best way to be informed about yours MGW!
+Local GSM modem is best way to be informed about yours Meact!
 
 ### send_pushover
 Send HTTP request via pushover.net
 
-    {
-      "endpoint": "https://api.pushover.net/1/messages.json",
-      "token": "auth_token",
-      "user_key": "user_or_group_key",
-      "priority": 0,
-      "enabled": 1
-    }
+      endpoint: "https://api.pushover.net/1/messages.json"
+      token: "auth_token"
+      user_key: "user_or_group_key"
+      priority: 0
+      enabled: 1
 
 This action can be used to show information directly on yours phone. You can send notifications to multiple users with pushover delivery groups.
