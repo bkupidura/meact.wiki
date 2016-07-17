@@ -40,3 +40,6 @@ Executor service listen on dbsm/metric and executor/metric
 Main difference is that DBSM will save metric to DB, Executor only perform action.
 
 So in default configuration (when DBSM service is running), metrics send to dbsm/metric will be saved to DB and action will be performed. Metrics send to executor/metric will trigger only action execution without saving to DB.
+
+### Data validation
+Each data loaded by Meact services (from MQTT or config files) are validated against [JSON schema](https://github.com/bkupidura/meact/blob/master/meact/utils/schemas.py).
