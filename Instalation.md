@@ -1,44 +1,49 @@
-    $ git clone https://github.com/bkupidura/mgw.git
-    $ cd mgw
+    $ apt-get install dh-autoreconf mosquitto mosquitto-clients
+    $ git clone https://github.com/bkupidura/meact.git
+    $ cd meact
     $ pip install .
-    $ apt-get install mosquitto mosquitto-clients
 
 Copy and modify configuration files:
 
-    $ cp global.config.json.example global.config.json
-    $ cp boards.config.json.example boards.config.json
-    $ cp sensors.config.json.example sensors.config.json
+    $ cp meact/examples/global.yaml global.yaml
+    $ cp meact/examples/boards.yaml boards.yaml
+    $ cp meact/examples/sensors.yaml sensors.yaml
 
-Run gateway and create DB (if not created before):
+Create DB (if not created before):
 
-    $ moteino-dbsm --dir /dir/with/dbsm/config --create-db
-    $ moteino-dbsm --dir /dir/with/dbsm/config --sync-db-desc
-    $ moteino-gateway --dir /dir/with/gateway/config
+    $ meact-manage --dir /dir/with/config create-db
+    $ meact-manage --dir /dir/with/config sync-db-desc
 
-Start other MGW services (use supervisor if needed):
+Start meact services (use supervisor/systemd if needed):
 
-    $ moteino-api --dir /dir/with/mgw/api/config
-    $ moteino-fence --dir /dir/with/mgw/fence/config
-    $ moteino-srl --dir /dir/with/mgw/srl/config
-    $ moteino-dbaq-msd --dir /dir/with/mgw/dbaq/config
-    $ moteino-dbsm --dir /dir/with/mgw/dbsm/config
+    $ meact-api --dir /dir/with/config
+    $ meact-srl --dir /dir/with/config
+    $ meact-dbsm --dir /dir/with/config
+    $ meact-executor --dir /dir/with/config
+    $ meact-feeder --dir /dir/with/config
 
 ### Supervisor
-    [program:moteino-gateway]
-    command=/usr/local/bin/moteino-gateway --dir /root/mgw/main
-    [program:moteino-api]
-    command=/usr/local/bin/moteino-api --dir /root/mgw/main/api
-    [program:moteino-fence]
-    command=/usr/local/bin/moteino-fence --dir /root/mgw/main/fence
-    [program:moteino-srl]
-    command=/usr/local/bin/moteino-srl --dir /root/mgw/main/srl
-    [program:moteino-dbaq-msd]
-    command=/usr/local/bin/moteino-dbaq-msd --dir /root/mgw/main/dbaq
-    [program:moteino-dbsm]
-    command=/usr/local/bin/moteino-dbsm --dir /root/mgw/main/dbsm
+    [program:meact-executor]
+    command=/usr/local/bin/meact-executor --dir /root/meact/
+    ...
+
+### Systemd
+    [Install]
+    WantedBy=multi-user.target
+
+    [Unit]
+    Description=meact-executor
+    After=network.target
+
+    [Service]
+    ExecStart=/usr/local/bin/meact-executor --dir /root/meact/
+    Restart=on-failure
+
+    [Install]
+    WantedBy=default.target
 
 ### Running tests
-MGW has a bunch of tests that helps in development. Tests are run by pytest with tox as automation tool.
+Meact has a bunch of tests that helps in development. Tests are run by pytest with tox as automation tool.
 
 First, install tox:
 
