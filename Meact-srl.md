@@ -8,7 +8,7 @@ SRL expect on serial input in format:
 
 Moteino code compatible with Meact can be found at https://github.com/bkupidura/moteino
 
-All metrics gathered by SRL will be send over MQTT to topic conf['dbsm']
+All metrics gathered by SRL will be send over MQTT to topic conf['dbsm/metric']
 
 SRL will handle all data send to topic conf['srl/write']. Data from MQTT will be send to serial without any processing.
 
