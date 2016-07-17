@@ -30,8 +30,8 @@ This topic is used by all Meact services to sync 'status'
 ### dbsm/metric vs. executor/metric
 Both MQTT topics have same format:
 
-   dbsm/metric/voltage/rasberry
-   executor/metric/voltage/rasberry
+    dbsm/metric/voltage/rasberry
+    executor/metric/voltage/rasberry
 
 DBSM service listen only on dbsm/metric
 
