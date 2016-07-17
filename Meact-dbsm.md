@@ -4,6 +4,6 @@ DBSM handle MQTT traffic on topics:
 
 DBSM is designed to save metrics from MQTT to DB.
 
-DBSM expect on MQTT input in format: {"board_id": "BOARD_ID", "sensor_type": "SENSOR_TYPE", "sensor_data": "SENSOR_DATA"}
+DBSM expect data in MQTT TOPIC in format: dbsm/metric/SENSOR_TYPE/BOARD_ID
 
-    {"board_id": "10", "sensor_type": "voltage", "sensor_data": "1"}
+    dbsm/metric/voltage/10
