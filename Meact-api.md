@@ -13,7 +13,7 @@ API endpoints:
 
 Send data to MQTT via API:
 
-    curl localhost:8080/api/mqtt -H "Content-Type: application/json" --data '{"data":{"asd": 10, "bsd": 20}, "topic":"xyz"}'
+    curl localhost:8080/api/mqtt -H "Content-Type: application/json" --data '{"data": "payload", "topic":"xyz"}'
 
 [Dashboard screens](https://github.com/bkupidura/mgw/tree/master/docs/img/dashboard)
 
@@ -26,7 +26,7 @@ Example svg can be found in api/static/map.svg.example
 
 Dashboard maps boards to SVG elements by SVG 'id' tag. Tag should be in format 'board-BOARD_ID'.
 
-### app.js
+### api/static/js/app.js
 Allows to customize dashboard.
 
 commands provide list of available commands for boards
@@ -53,7 +53,7 @@ commands provide list of available commands for boards
       ]
     }
 
-Key in commands_mapping is board_id, if there is no board_id (inside commands) for given board, default value will be used.
+Key in commands is board_id, if there is no board_id (inside commands) for given board, default value will be used.
 
 %(board)s is variable which will be replaced by board_id.
 
@@ -98,11 +98,20 @@ graphs provide list of available graphs and options for each graph.
       }
     }
 
-status provide mapping for 'status'. Now we have 2 types of data inside 'status'. One is service status (enabled/disabled). Second are custom values (ex. armed).
+status provide mapping for 'status'. Now we have 3 types of data inside 'status'.
+
+- service (enabled/disabled)
+- general (true/false)
+- feeder (subservices for feeder service) 
 
     {
-      'Service': ['msd', 'mgw', 'srl', 'fence'],
-      'Status': ['armed']
+      'service': ['dbsm', 'srl', 'executor', 'feeder'],
+      'feeder': ['feeder/msd', 'feeder/fencing'],
+      'general': ['armed']
     }
 
-offline_timeout is used to mark board as offline.
+offline is used to mark boards as online/offline.
+
+- timeout - seconds till marking board as offline
+- always_online - list of nodes which should be always treated as online (ex. nodes which dosen't do cyclic reports)
+- exclude - list of nodes which should't be displayed in UI
