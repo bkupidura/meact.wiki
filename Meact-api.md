@@ -22,7 +22,7 @@ File used to visualize location of boards on SVG image. This image can be plan o
 
 To create SVG image you can use any [svg editor](http://svg-edit.googlecode.com/svn-history/r1771/trunk/editor/svg-editor.html)
 
-Example svg can be found in api/static/map.svg.example
+Example svg can be found in api/static/map.svg
 
 Dashboard maps boards to SVG elements by SVG 'id' tag. Tag should be in format 'board-BOARD_ID'.
 
@@ -103,12 +103,6 @@ status provide mapping for 'status'. Now we have 3 types of data inside 'status'
 * service (enabled/disabled)
 * general (true/false)
 * feeder (subservices for feeder service)
-
-    {
-      'service': ['dbsm', 'srl', 'executor', 'feeder'],
-      'feeder': ['feeder/msd', 'feeder/fencing'],
-      'general': ['armed']
-    }
 
 offline is used to mark boards as online/offline.
 
