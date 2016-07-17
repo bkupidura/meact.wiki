@@ -1,4 +1,4 @@
-Every action is simple python function which will do 'smth'. Executor execute actions with multiprocessing.Process().
+Every action is simple python program which will do 'smth'. Executor execute actions with multiprocessing.Process().
 
 List of actions can be found inside meact/executor/actions/ directory.
 
@@ -50,7 +50,7 @@ Send HTTP request to IFTTT maker channel.
       auth_key: "authkey"
       enabled: 1
 
-* Sensor_type will be used as event name.
+* Sensor_type will be used as IFTTT event name.
 * {{value1}} will be set to sensor_data['message']
 * {{value2}} will be set to sensor_data['sensor_data']
 * {{value3}} will be set to sensor_data['board_id']
@@ -103,7 +103,7 @@ Send message over MQTT
           retain: 1
       enabled: 1
 
-In message you can use variable from sensor_data:
+In payload/topic you can use variable from sensor_data:
 * board_id
 * sensor_type
 * sensor_data
@@ -125,7 +125,7 @@ Send SMS via local modem (AT commands).
       speed: 19200
       enabled: 1
 
-Local GSM modem is best way to be informed about yours Meact!
+Local GSM modem is best way to be informed about yours Meact installation!
 
 ### send_pushover
 Send HTTP request via pushover.net
