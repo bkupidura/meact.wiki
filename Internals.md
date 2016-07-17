@@ -26,3 +26,15 @@ All other topics will be used to send data over MQTT.
 
 'mgmt/status'
 This topic is used by all Meact services to sync 'status'
+
+### dbsm/metric vs. executor/metric
+Both MQTT topics have same format:
+
+   dbsm/metric/voltage/rasberry
+   executor/metric/voltage/rasberry
+
+DBSM service listen only on dbsm/metric
+
+Executor service listen on dbsm/metric and executor/metric
+
+Main difference is that DBSM will save metric to DB, Executor only perform action
