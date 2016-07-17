@@ -4,8 +4,32 @@ Each sensor_type (ex. voltage, uptime, motion, ...) has own configuration.
 
 Each configuration for given sensor_type (sensor_config), can have multiple actions defined.
 
+Simplest sensor_config could be:
+
+    voltage:
+      actions:
+        - action:
+            - name: 'log'
+
+This will be extended with default values to:
+
+    voltage:
+      priority: 500
+      actions:
+        - action:
+            - name: log
+          action_interval: 0
+          check_status: []
+          check_metric: []
+          threshold:
+            lambda: 'lambda: True'
+          message_template: '{sensor_type} on board {board_desc} ({board_id}) reports value {sensor_data}'
+          action_config: {}
+          board_ids: []
+
+
 ### Priority
-Priority for given sensor_type, lowest metrics will be handled first. Priority is defined for every action for given sensor_type. 
+Priority for given sensor_type, lowest metrics will be handled first. Priority is defined for sensor_type. 
 
 Default value is 500.
 
@@ -31,6 +55,11 @@ Send sms via local modem if it fails send email, also push message to log:
 ### Check_status
 Check if status for given name have given value.
 
+* name - name of status
+* threshold
+  * lambda - threshold lambda function
+  * transform - transformation lambda function
+
 Armed should be 1 (armed):
 
     check_status:
@@ -50,6 +79,20 @@ Default value is [].
 ### Check_metric
 It can be used to check historical metrics.
 
+* sensor_type - type of sensors we want to check
+* board_ids - for which boards we want to get historical data. Special board_id '{board_id}' can be used to get 
+  metrics for the same board as sensor_data['board_id']
+* threshold
+  * lambda - threshold lambda function
+  * transform - transformation lambda function
+* start_offset - how old values we should get, values should be newer than now()+start_offset
+* end_offset - how old values we should get, values should be older than now()+end_offset
+* value_count
+  * count - how many values we want to get
+  * type - from which table (Metric/Last_Metric) we want to get values
+
+Get 2 records for 'ping_gw' sensor_type from Metric table:
+
     check_metric:
       - sensor_type: 'ping_gw'
         board_ids:
@@ -57,16 +100,11 @@ It can be used to check historical metrics.
         threshold:
           lambda: "lambda x: len(x) == 2"
         start_offset: -3600
+        end_offset: -10
         value_count:
           type: "Metric"
           count: 2
 
-* sensor_type - type of sensors we want to check
-* board_ids - for which boards we want to get historical data. Special board_id '{board_id}' can be used to get 
-  metrics for the same board as sensor_data['board_id']
-* threshold - threshold function for historical data
-* start_offset - how old values we should get
-* value_count - how many values we want from which table (Metric/Last_Metric)
 
 Default value is [].
 
@@ -77,6 +115,10 @@ Default value is 0, perform action everytime.
 
 ### Threshold
 Check if value reported by board should trigger action (we use python lambda here).
+
+* threshold
+  * lambda - threshold lambda function
+  * transform - transformation lambda function
 
 Reported metric is < 25:
 
