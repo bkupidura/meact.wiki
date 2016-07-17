@@ -6,4 +6,4 @@ DBSM is designed to save metrics from MQTT to DB.
 
 DBSM expect data in MQTT TOPIC in format: dbsm/metric/SENSOR_TYPE/BOARD_ID
 
-    dbsm/metric/voltage/10
+    dbsm/metric/voltage/rasberry
