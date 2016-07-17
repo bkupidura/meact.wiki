@@ -7,6 +7,6 @@ Executor to handle metrics/actions use Queue with priorities. Every sensor_type 
 
 If priority is missing from sensors.yaml, default value is 500.
 
-Executor expect on MQTT input in format: {"board_id": "BOARD_ID", "sensor_type": "SENSOR_TYPE", "sensor_data": "SENSOR_DATA"}
+DBSM expect data in MQTT TOPIC in format: executor/metric/SENSOR_TYPE/BOARD_ID
 
-    {"board_id": "10", "sensor_type": "voltage", "sensor_data": "1"}
+    executor/metric/voltage/rasberry
